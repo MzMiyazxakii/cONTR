@@ -120,7 +120,9 @@ public class ContrEvents {
         int left=Math.max(0,need-amount);
         p.getPersistentData().putInt("contr_contract_need",left);
         if(left==0) {
-            int rep=p.getPersistentData().getInt("contr_rep")+10;\n            p.getPersistentData().putInt("contr_rep",rep);\n            int reward=180+id*55+rep*3;
+            int rep=p.getPersistentData().getInt("contr_rep")+10;
+            p.getPersistentData().putInt("contr_rep",rep);
+            int reward=180+id*55+rep*3;
             p.getInventory().placeItemBackInInventory(new ItemStack(ModItems.CASH.get(),reward));
             p.getPersistentData().putInt("contr_contract",0);
             p.sendSystemMessage(net.minecraft.network.chat.Component.literal("Заказ выполнен. Бонус: "+reward+" наличных | Репутация: "+rep).withStyle(net.minecraft.ChatFormatting.GOLD));
