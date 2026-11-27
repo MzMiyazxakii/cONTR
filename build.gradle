@@ -22,3 +22,23 @@ minecraft {
 repositories { }
 dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.2.0' }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.register('unpackAssetBundle') {
+    inputs.file 'asset_bundle.zip.b64'
+    outputs.dir 'src/main/resources/assets/contr/textures/item'
+    doLast {
+        def decoded = java.util.Base64.decoder.decode(file('asset_bundle.zip.b64').text.trim())
+        def stream = new java.util.zip.ZipInputStream(new java.io.ByteArrayInputStream(decoded))
+        try {
+            def entry
+            while ((entry = stream.nextEntry) != null) {
+                if (!entry.directory) {
+                    def output = file("src/main/resources/assets/contr/textures/item/${entry.name}")
+                    output.parentFile.mkdirs()
+                    output.bytes = stream.readAllBytes()
+                }
+            }
+        } finally { stream.close() }
+    }
+}
+tasks.named('processResources').configure { dependsOn tasks.named('unpackAssetBundle') }
