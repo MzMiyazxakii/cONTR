@@ -44,10 +44,15 @@ public class ModCommands {
               ServerPlayer p=c.getSource().getPlayerOrException();
               int id=p.getPersistentData().getInt("contr_contract");
               if(id==0) {
-                  int rep=p.getPersistentData().getInt("contr_rep");\n                  int unlocked=rep<20?3:(rep<40?4:5);\n                  id=1+p.getRandom().nextInt(unlocked); p.getPersistentData().putInt("contr_contract",id);
+                  int rep=p.getPersistentData().getInt("contr_rep");
+                  int unlocked=rep<20?3:(rep<40?4:5);
+                  id=1+p.getRandom().nextInt(unlocked); p.getPersistentData().putInt("contr_contract",id);
                   p.getPersistentData().putInt("contr_contract_done",0);
                   String[] names={"Бургеры","Сок","Энергетики","Чипсы","Коктейли"};
-                  int[] amounts={8,12,6,16,5};\n                  int need=amounts[id-1]*(1+rep/30);\n                  p.getPersistentData().putInt("contr_contract_need",need);\n                  p.sendSystemMessage(Component.literal("Заказ: "+names[id-1]+" × "+need+". Сдавай товар скупщику через бочку.").withStyle(ChatFormatting.GOLD));
+                  int[] amounts={8,12,6,16,5};
+                  int need=amounts[id-1]*(1+rep/30);
+                  p.getPersistentData().putInt("contr_contract_need",need);
+                  p.sendSystemMessage(Component.literal("Заказ: "+names[id-1]+" × "+need+". Сдавай товар скупщику через бочку.").withStyle(ChatFormatting.GOLD));
               } else p.sendSystemMessage(Component.literal("Активный заказ: "+p.getPersistentData().getInt("contr_contract_need")+" шт. Не закрыт.").withStyle(ChatFormatting.YELLOW));
               return 1;
           })));
@@ -72,7 +77,9 @@ public class ModCommands {
             case "lockpick" -> { item=ModItems.LOCKPICK.get(); price=120; }
             default -> { p.sendSystemMessage(Component.literal("Такого товара нет. Используй /contrab shop").withStyle(ChatFormatting.RED)); return 0; }
         }
-        int rep=p.getPersistentData().getInt("contr_rep");\n        if(id.equals("cooking_pot") && rep<10 || id.equals("lockpick") && rep<25) { p.sendSystemMessage(Component.literal("Этот товар откроется с ростом репутации.").withStyle(ChatFormatting.RED)); return 0; }\n        if(p.getInventory().countItem(ModItems.CASH.get())<price) {
+        int rep=p.getPersistentData().getInt("contr_rep");
+        if(id.equals("cooking_pot") && rep<10 || id.equals("lockpick") && rep<25) { p.sendSystemMessage(Component.literal("Этот товар откроется с ростом репутации.").withStyle(ChatFormatting.RED)); return 0; }
+        if(p.getInventory().countItem(ModItems.CASH.get())<price) {
             p.sendSystemMessage(Component.literal("Не хватает наличных: нужно "+price).withStyle(ChatFormatting.RED)); return 0;
         }
         remove(p,price); p.getInventory().placeItemBackInInventory(new net.minecraft.world.item.ItemStack(item));
