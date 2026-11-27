@@ -57,7 +57,7 @@ tasks.register('unpackSuppliedTextures') {
         def archive = file('Текстуры.zip')
         if (!archive.exists()) return
         def mapping = [
-            'Flour.png':'flour.png', 'Beer.png':'beer.png', 'burger.png':'burger.png', 'bottle.png':'empty_bottle.png',
+            'Flour.png':'flour.png', 'Beer.png':'beer.png', 'burger.png':'burger.png', 'bottle.png':'empty_bottle.png', 'knife.png':'knife.png',
             'Canned goods.png':'canned_goods.png', 'Cherry.png':'cherry.png',
             'chips.png':'chips.png', 'Chocolate.png':'chocolate.png', 'Cocktail.png':'cocktail.png',
             'CoffeBeans.png':'coffee_beans.png', 'Coffee.png':'coffee.png', 'Cookie.png':'cookie.png',
