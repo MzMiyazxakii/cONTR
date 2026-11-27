@@ -44,6 +44,20 @@ public class ContrEvents {
         if(p.tickCount % 1200 == 0) { int heat=p.getPersistentData().getInt("contr_heat"); if(heat>0) p.getPersistentData().putInt("contr_heat",heat-1); }
     }
 
+    @SubscribeEvent
+    public static void applyAdditive(PlayerInteractEvent.RightClickItem event) {
+        Player player=event.getEntity();
+        if(player.level().isClientSide || event.getHand()!=InteractionHand.MAIN_HAND) return;
+        ItemStack additive=player.getMainHandItem();
+        ItemStack product=player.getOffhandItem();
+        if(additive.is(ModItems.FLAVOR_ADDITIVE.get()) && product.getItem() instanceof ContrabandItem && !product.getOrCreateTag().getBoolean("contr_additive")) {
+            product.getOrCreateTag().putBoolean("contr_additive",true);
+            if(!player.getAbilities().instabuild) additive.shrink(1);
+            player.sendSystemMessage(Component.literal("Добавка улучшила товар: цена продажи +25%, но жара выше").withStyle(ChatFormatting.LIGHT_PURPLE));
+            event.setCanceled(true);
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void interact(PlayerInteractEvent.RightClickBlock event) {
         Player player = event.getEntity();
