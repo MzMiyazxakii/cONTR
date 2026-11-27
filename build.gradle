@@ -25,6 +25,7 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 tasks.register('unpackAssetBundle') {
     inputs.file 'asset_bundle.zip.b64'
+    inputs.file 'pot_texture.png.b64'
     outputs.dir 'src/main/resources/assets/contr/textures/item'
     doLast {
         def decoded = java.util.Base64.decoder.decode(file('asset_bundle.zip.b64').text.trim())
@@ -41,9 +42,6 @@ tasks.register('unpackAssetBundle') {
         } finally { stream.close() }
     }
 }
-tasks.register('unpackPotTexture') {
-    inputs.file 'pot_texture.png.b64'
-    outputs.file 'src/main/resources/assets/contr/textures/item/pot.png'
     doLast {
         def decoded = java.util.Base64.decoder.decode(file('pot_texture.png.b64').text.trim())
         def output = file('src/main/resources/assets/contr/textures/item/pot.png')
@@ -51,7 +49,4 @@ tasks.register('unpackPotTexture') {
         output.bytes = decoded
     }
 }
-tasks.named('processResources').configure {
-    dependsOn tasks.named('unpackAssetBundle')
-    dependsOn tasks.named('unpackPotTexture')
-}
+tasks.named('processResources').configure { dependsOn tasks.named('unpackAssetBundle') }
