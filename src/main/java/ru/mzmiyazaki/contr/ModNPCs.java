@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Item;
@@ -43,12 +44,13 @@ public final class ModNPCs {
 
     private static void spawn(ServerLevel level, BlockPos around, String name, String key, VillagerProfession profession) {
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, around.getX(), around.getZ());
-        Villager villager = new Villager(level);
+        Villager villager = new Villager(EntityType.VILLAGER, level);
         villager.moveTo(around.getX() + 0.5, y, around.getZ() + 0.5, 0, 0);
         villager.setVillagerData(villager.getVillagerData().setProfession(profession));
         villager.setCustomName(Component.literal(name).withStyle(ChatFormatting.GOLD));
         villager.setCustomNameVisible(true);
         villager.setPersistenceRequired();
+        villager.setNoAi(true);
         villager.setInvulnerable(true);
         villager.getPersistentData().putBoolean("contr_npc", true);
         villager.getPersistentData().putBoolean(key, true);
