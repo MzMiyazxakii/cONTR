@@ -47,3 +47,51 @@ tasks.register('unpackAssetBundle') {
     }
 }
 tasks.named('processResources').configure { dependsOn tasks.named('unpackAssetBundle') }
+
+
+tasks.register('unpackSuppliedTextures') {
+    inputs.file('Текстуры.zip')
+    outputs.dir('src/main/resources/assets/contr/textures/item')
+    dependsOn tasks.named('unpackAssetBundle')
+    doLast {
+        def archive = file('Текстуры.zip')
+        if (!archive.exists()) return
+        def mapping = [
+            'Flour.png':'flour.png', 'Beer.png':'beer.png', 'burger.png':'burger.png',
+            'Canned goods.png':'canned_goods.png', 'Cherry.png':'cherry.png',
+            'chips.png':'chips.png', 'Chocolate.png':'chocolate.png', 'Cocktail.png':'cocktail.png',
+            'CoffeBeans.png':'coffee_beans.png', 'Coffee.png':'coffee.png', 'Cookie.png':'cookie.png',
+            'Cucumbers.png':'cucumbers.png', 'Doshirak.png':'doshirak.png',
+            'Dragon Drink.png':'dragon_drink.png', 'Dragon fruit.png':'dragon_fruit.png',
+            'Dragon Juice.png':'dragon_juice.png', 'EnergyDrink.png':'energy_drink.png',
+            'Freshjuice.png':'fresh_juice.png', 'french fries.png':'fries.png',
+            'Hooney.png':'honey.png', 'Icecream.png':'ice_cream.png', 'iceTea.png':'ice_tea.png',
+            'Jam.png':'jam.png', 'Juice.png':'juice.png', 'kettle.png':'kettle.png',
+            'Key.png':'key.png', 'Kiriyeshki.png':'kiriyeshki.png', 'Lighter.png':'lighter.png',
+            'lock pick.png':'lockpick.png', 'Marlboro.png':'marlboro.png',
+            'Marshmallow.png':'marshmallow.png', 'matches.png':'matches.png',
+            'Milk.png':'milk_bottle.png', 'music record.png':'music_record.png',
+            'BookMetro2033.png':'metro_book.png', 'old_sigarets.png':'old_cigarettes.png',
+            'Orange.png':'orange.png', 'Phone.png':'phone.png', 'pan.png':'cooking_pot.png',
+            'pot.png':'cooking_pot.png', 'rolling pin.png':'rolling_pin.png',
+            'sausages.png':'sausage.png', 'air freshener.png':'air_freshener.png',
+            'BoomBox.png':'boombox.png', 'Fireworks.png':'fireworks.png',
+            'ring.png':'ring.png', 'cutting board.png':'cutting_board.png',
+            'Dye.png':'flavor_additive.png', 'plates.png':'secret_cache.png'
+        ]
+        def zip = new java.util.zip.ZipFile(archive)
+        try {
+            mapping.each { source, target ->
+                def entry = zip.getEntry("Текстуры/${source}")
+                if (entry != null) {
+                    def output = file("src/main/resources/assets/contr/textures/item/${target}")
+                    output.parentFile.mkdirs()
+                    output.bytes = zip.getInputStream(entry).bytes
+                }
+            }
+        } finally {
+            zip.close()
+        }
+    }
+}
+tasks.named('processResources').configure { dependsOn tasks.named('unpackSuppliedTextures') }
