@@ -93,7 +93,7 @@ public class ContrEvents {
         if (held.is(ModItems.CHERRY.get()) && count(p, ModItems.SUGAR.get()) >= 1 && count(p, ModItems.EMPTY_BOTTLE.get()) >= 1 && count(p, ModItems.KETTLE.get()) >= 1) {
             take(p, ModItems.SUGAR.get(), 1); take(p, ModItems.EMPTY_BOTTLE.get(), 1); return new ItemStack(ModItems.JUICE.get(), 1);
         }
-        if (held.is(ModItems.ORANGE.get()) && count(p, ModItems.SUGAR.get()) >= 1 && count(p, ModItems.EMPTY_BOTTLE.get()) >= 1) {
+        if (held.is(ModItems.ORANGE.get()) && count(p, ModItems.SUGAR.get()) >= 1 && count(p, ModItems.EMPTY_BOTTLE.get()) >= 1 && count(p, ModItems.KETTLE.get()) >= 1) {
             take(p, ModItems.SUGAR.get(), 1); take(p, ModItems.EMPTY_BOTTLE.get(), 1); return new ItemStack(ModItems.FRESH_JUICE.get(), 1);
         }
         if (held.is(ModItems.COFFEE_BEANS.get()) && count(p, ModItems.MILK_BOTTLE.get()) >= 1 && count(p, ModItems.SUGAR.get()) >= 1) {
@@ -102,7 +102,10 @@ public class ContrEvents {
         if (held.is(ModItems.FLOUR.get()) && count(p, ModItems.SAUSAGE.get()) >= 1 && count(p, ModItems.MILK_BOTTLE.get()) >= 1 && count(p, ModItems.COOKING_POT.get()) >= 1) {
             take(p, ModItems.SAUSAGE.get(), 1); take(p, ModItems.MILK_BOTTLE.get(), 1); return new ItemStack(ModItems.BURGER.get(), 1);
         }
-        if (held.is(ModItems.JUICE.get()) && count(p, ModItems.COFFEE.get()) >= 1 && count(p, ModItems.SUGAR.get()) >= 1 && count(p, ModItems.KETTLE.get()) >= 1) {\n            take(p, ModItems.COFFEE.get(), 1); take(p, ModItems.SUGAR.get(), 1); return new ItemStack(ModItems.ENERGY_DRINK.get(), 1);\n        }\n        if (held.is(ModItems.MARSHMALLOW.get()) && count(p, ModItems.CHOCOLATE.get()) >= 1 && count(p, ModItems.COOKING_POT.get()) >= 1) {
+        if (held.is(ModItems.JUICE.get()) && count(p, ModItems.COFFEE.get()) >= 1 && count(p, ModItems.SUGAR.get()) >= 1 && count(p, ModItems.KETTLE.get()) >= 1) {
+            take(p, ModItems.COFFEE.get(), 1); take(p, ModItems.SUGAR.get(), 1); return new ItemStack(ModItems.ENERGY_DRINK.get(), 1);
+        }
+        if (held.is(ModItems.MARSHMALLOW.get()) && count(p, ModItems.CHOCOLATE.get()) >= 1 && count(p, ModItems.COOKING_POT.get()) >= 1) {
             take(p, ModItems.CHOCOLATE.get(), 1); return new ItemStack(ModItems.COCKTAIL.get(), 1);
         }
         return null;
