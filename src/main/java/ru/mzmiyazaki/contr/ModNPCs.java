@@ -75,9 +75,8 @@ public final class ModNPCs {
             offers.add(new MerchantOffer(new ItemStack(ModItems.CASH.get(), 40), new ItemStack(Items.PAPER), 9999, 0, 0.0F));
         }
 
-        villager.setOffers(offers);
-        villager.setTradingPlayer(player);
-        player.openMenu(villager);
+        villager.overrideOffers(offers);
+        villager.openTradingScreen(player, villager.getDisplayName(), 1);
     }
 
     private static void fillShop(MerchantOffers offers) {
