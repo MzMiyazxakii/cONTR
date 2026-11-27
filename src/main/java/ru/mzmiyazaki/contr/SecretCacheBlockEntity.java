@@ -27,5 +27,5 @@ public class SecretCacheBlockEntity extends BlockEntity implements Container, ne
  @Override public ItemStack removeItemNoUpdate(int slot){return ContainerHelper.takeItem(items,slot);}
  @Override public void setItem(int slot,ItemStack stack){if(slot<0||slot>=items.size())return;if(stack.getCount()>getMaxStackSize())stack.setCount(getMaxStackSize());items.set(slot,stack);setChanged();}
  @Override public boolean stillValid(Player player){return level!=null&&level.getBlockEntity(worldPosition)==this&&player.distanceToSqr(worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5)<=64.0;}
- @Override public void clearContent(){items.clear();setChanged();}
+ @Override public void clearContent(){for(int i=0;i<items.size();i++)items.set(i,ItemStack.EMPTY);setChanged();}
 }
