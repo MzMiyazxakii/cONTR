@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.event.server.ServerStartingEvent;
@@ -26,6 +27,15 @@ import java.util.*;
 public class ContrEvents {
     private static final Random RANDOM = new Random();
     public static void register() { MinecraftForge.EVENT_BUS.register(ContrEvents.class); }
+
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        Player p=event.getEntity();
+        if(p.level().isClientSide || p.getPersistentData().getBoolean("contr_started")) return;
+        p.getPersistentData().putBoolean("contr_started",true);
+        p.getInventory().placeItemBackInInventory(new ItemStack(ModItems.CASH.get(),250));
+        p.sendSystemMessage(Component.literal("Связной оставил тебе 250 наличных. Начни с /contrab shop и бери первый заказ: /contrab contract.").withStyle(ChatFormatting.GOLD));
+    }
 
     @SubscribeEvent
     public static void playerTick(TickEvent.PlayerTickEvent event) {
@@ -89,7 +99,7 @@ public class ContrEvents {
         if (held.is(ModItems.COFFEE_BEANS.get()) && count(p, ModItems.MILK_BOTTLE.get()) >= 1 && count(p, Items.SUGAR) >= 1) {
             take(p, ModItems.MILK_BOTTLE.get(), 1); take(p, Items.SUGAR, 1); return new ItemStack(ModItems.COFFEE.get(), 1);
         }
-        if (held.is(ModItems.MARSHMALLOW.get()) && count(p, ModItems.CHOCOLATE.get()) >= 1) {
+        if (held.is(ModItems.FLOUR.get()) && count(p, ModItems.SAUSAGE.get()) >= 1 && count(p, ModItems.MILK_BOTTLE.get()) >= 1) {\n            take(p, ModItems.SAUSAGE.get(), 1); take(p, ModItems.MILK_BOTTLE.get(), 1); return new ItemStack(ModItems.BURGER.get(), 1);\n        }\n        if (held.is(ModItems.MARSHMALLOW.get()) && count(p, ModItems.CHOCOLATE.get()) >= 1) {
             take(p, ModItems.CHOCOLATE.get(), 1); return new ItemStack(ModItems.COCKTAIL.get(), 1);
         }
         return null;
