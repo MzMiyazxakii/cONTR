@@ -27,7 +27,7 @@ public class ContrEvents {
     private static final Random RANDOM = new Random();
     public static void register() { MinecraftForge.EVENT_BUS.register(ContrEvents.class); }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    @SubscribeEvent\n    public static void playerTick(TickEvent.PlayerTickEvent event) {\n        if(event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;\n        Player p=event.player;\n        if(p.tickCount % 1200 == 0) { int heat=p.getPersistentData().getInt("contr_heat"); if(heat>0) p.getPersistentData().putInt("contr_heat",heat-1); }\n    }\n\n    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void interact(PlayerInteractEvent.RightClickBlock event) {
         Player player = event.getEntity();
         if (player.level().isClientSide) return;
@@ -56,6 +56,7 @@ public class ContrEvents {
             int heat = item.heat() * amount;
             if (!player.getAbilities().instabuild) held.shrink(amount);
             player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.CASH.get(), price));
+            progressContract(player, held.getItem(), amount);
             int current = player.getPersistentData().getInt("contr_heat");
             current = Math.min(100, current + heat);
             player.getPersistentData().putInt("contr_heat", current);
@@ -79,12 +80,31 @@ public class ContrEvents {
             take(p, ModItems.SUGAR.get(), 1); take(p, ModItems.EMPTY_BOTTLE.get(), 1); return new ItemStack(ModItems.FRESH_JUICE.get(), 1);
         }
         if (held.is(ModItems.COFFEE_BEANS.get()) && count(p, ModItems.MILK_BOTTLE.get()) >= 1 && count(p, Items.SUGAR) >= 1) {
-            take(p, ModItems.MILK_BOTTLE.get(), 1); take(p, Items.SUGAR, 1); return new ItemStack(ModItems.COFFEE_BEANS.get(), 0);
+            take(p, ModItems.MILK_BOTTLE.get(), 1); take(p, Items.SUGAR, 1); return new ItemStack(ModItems.COFFEE.get(), 1);
         }
         if (held.is(ModItems.MARSHMALLOW.get()) && count(p, ModItems.CHOCOLATE.get()) >= 1) {
             take(p, ModItems.CHOCOLATE.get(), 1); return new ItemStack(ModItems.COCKTAIL.get(), 1);
         }
         return null;
+    }
+    private static void progressContract(Player p, net.minecraft.world.item.Item sold, int amount) {
+        int id=p.getPersistentData().getInt("contr_contract");
+        if(id==0) return;
+        net.minecraft.world.item.Item target=switch(id) {
+            case 1 -> ModItems.BURGER.get(); case 2 -> ModItems.JUICE.get();
+            case 3 -> ModItems.ENERGY_DRINK.get(); case 4 -> ModItems.CHIPS.get();
+            default -> ModItems.COCKTAIL.get();
+        };
+        if(sold!=target) return;
+        int need=p.getPersistentData().getInt("contr_contract_need");
+        int left=Math.max(0,need-amount);
+        p.getPersistentData().putInt("contr_contract_need",left);
+        if(left==0) {
+            int reward=180+id*55;
+            p.getInventory().placeItemBackInInventory(new ItemStack(ModItems.CASH.get(),reward));
+            p.getPersistentData().putInt("contr_contract",0);
+            p.sendSystemMessage(net.minecraft.network.chat.Component.literal("Заказ выполнен. Бонус: "+reward+" наличных").withStyle(net.minecraft.ChatFormatting.GOLD));
+        } else p.sendSystemMessage(net.minecraft.network.chat.Component.literal("Заказ: осталось сдать "+left).withStyle(net.minecraft.ChatFormatting.YELLOW));
     }
     private static int count(Player p, net.minecraft.world.item.Item item) { return p.getInventory().countItem(item); }
     private static void take(Player p, net.minecraft.world.item.Item item, int n) {
