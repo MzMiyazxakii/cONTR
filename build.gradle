@@ -57,7 +57,7 @@ tasks.register('unpackSuppliedTextures') {
         def archive = file('Текстуры.zip')
         if (!archive.exists()) return
         def mapping = [
-            'Flour.png':'flour.png', 'Beer.png':'beer.png', 'burger.png':'burger.png',
+            'Flour.png':'flour.png', 'Beer.png':'beer.png', 'burger.png':'burger.png', 'bottle.png':'empty_bottle.png',
             'Canned goods.png':'canned_goods.png', 'Cherry.png':'cherry.png',
             'chips.png':'chips.png', 'Chocolate.png':'chocolate.png', 'Cocktail.png':'cocktail.png',
             'CoffeBeans.png':'coffee_beans.png', 'Coffee.png':'coffee.png', 'Cookie.png':'cookie.png',
@@ -70,7 +70,7 @@ tasks.register('unpackSuppliedTextures') {
             'Key.png':'key.png', 'Kiriyeshki.png':'kiriyeshki.png', 'Lighter.png':'lighter.png',
             'lock pick.png':'lockpick.png', 'Marlboro.png':'marlboro.png',
             'Marshmallow.png':'marshmallow.png', 'matches.png':'matches.png',
-            'Milk.png':'milk_bottle.png', 'music record.png':'music_record.png',
+            'Milk.png':'milk_bottle.png', 'music record.png':'music_record.png', 'Poitions.png':'potion_base.png',
             'BookMetro2033.png':'metro_book.png', 'old_sigarets.png':'old_cigarettes.png',
             'Orange.png':'orange.png', 'Phone.png':'phone.png', 'pan.png':'cooking_pot.png',
             'pot.png':'cooking_pot.png', 'rolling pin.png':'rolling_pin.png',
