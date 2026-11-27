@@ -80,7 +80,7 @@ public class ContrEvents {
         }
 
         // Скупщик: присесть и нажать по бочке с товаром в руке.
-        if ((state.getBlock() instanceof BarrelBlock || state.is(Blocks.BARREL) || state.is(ModBlocks.SMUGGLER_BARREL.get())) && player.isShiftKeyDown()
+        if (event.getHand() == InteractionHand.MAIN_HAND && (state.getBlock() instanceof BarrelBlock || state.is(Blocks.BARREL) || state.is(ModBlocks.SMUGGLER_BARREL.get())) && player.isShiftKeyDown()
                 && held.getItem() instanceof ContrabandItem item) {
             int amount = held.getCount();
             int price = item.value(held) * amount;
