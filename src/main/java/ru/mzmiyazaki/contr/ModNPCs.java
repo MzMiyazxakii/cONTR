@@ -87,8 +87,8 @@ public final class ModNPCs {
         add(offers, ModItems.SAUSAGE.get(), 14);
         add(offers, ModItems.EMPTY_BOTTLE.get(), 4);
         add(offers, ModItems.COFFEE_BEANS.get(), 18);
-        add(offers, ModItems.MARSHMALLOW.get(), 7);
         add(offers, ModItems.CUCUMBERS.get(), 9);
+        add(offers, ModItems.HONEY.get(), 15);
         add(offers, ModItems.DRAGON_FRUIT.get(), 24);
         add(offers, ModItems.JAM.get(), 16);
         add(offers, ModItems.HONEY.get(), 15);
@@ -111,6 +111,14 @@ public final class ModNPCs {
         add(offers, ModItems.MATCHES.get(), 6);
         add(offers, ModItems.KNIFE.get(), 32);
         add(offers, ModItems.KEY.get(), 22);
+        add(offers, ModItems.AIR_FRESHENER.get(), 16);
+        add(offers, ModItems.PHONE.get(), 60);
+        add(offers, ModItems.WATCH.get(), 55);
+        add(offers, ModItems.MUSIC_RECORD.get(), 40);
+        add(offers, ModItems.METRO_BOOK.get(), 48);
+        add(offers, ModItems.BOOMBOX.get(), 64);
+        add(offers, ModItems.RING.get(), 64);
+        add(offers, ModItems.FIREWORKS.get(), 30);
     }
 
     private static void add(MerchantOffers offers, Item item, int price) {
@@ -125,7 +133,7 @@ public final class ModNPCs {
                 ModItems.COOKIE.get(), ModItems.ICE_CREAM.get(), ModItems.CANNED_GOODS.get(),
                 ModItems.BEER.get(), ModItems.MARLBORO.get(), ModItems.OLD_CIGARETTES.get(),
                 ModItems.COFFEE.get(), ModItems.DRAGON_JUICE.get(), ModItems.DRAGON_DRINK.get(),
-                ModItems.KIRIYESHKI.get(), ModItems.JAM.get()
+                ModItems.KIRIYESHKI.get(), ModItems.JAM.get(), ModItems.PICKLES.get(), ModItems.RING.get(), ModItems.FIREWORKS.get(),\n                ModItems.AIR_FRESHENER.get(), ModItems.PHONE.get(), ModItems.WATCH.get(), ModItems.MUSIC_RECORD.get(),\n                ModItems.METRO_BOOK.get(), ModItems.BOOMBOX.get(), ModItems.LIGHTER.get(), ModItems.MATCHES.get(),\n                ModItems.KNIFE.get(), ModItems.KEY.get()
         );
         for (Item item : goods) {
             if (item instanceof ContrabandItem contraband) {
