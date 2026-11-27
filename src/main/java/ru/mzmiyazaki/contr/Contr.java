@@ -9,6 +9,6 @@ public class Contr {
   IEventBus bus=FMLJavaModLoadingContext.get().getModEventBus();
   ModItems.ITEMS.register(bus); ModBlocks.BLOCKS.register(bus); ModBlocks.BLOCK_ENTITIES.register(bus);
   ModSounds.SOUNDS.register(bus); ModTabs.TABS.register(bus);
-  ModCommands.register(); ContrEvents.register();
+  ModNPCs.register(); ContrEvents.register();
  }
 }
