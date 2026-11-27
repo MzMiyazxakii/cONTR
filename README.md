@@ -14,7 +14,7 @@ A small contraband-business progression mod. The forbidden goods are ordinary co
    - Marshmallow + chocolate + cooking pot (marshmallow in hand) → cocktail.
 4. Hold a contraband item, crouch, and right-click a barrel or the cONTR Smuggler Barrel to sell the entire stack.
 5. Hold a Flavor Additive in the main hand and a contraband product in the offhand, then right-click to add it. The product sells for 25% more, but adds extra heat.
-6. Craft the Secret Cache with 3 diamonds, 6 gold ingots and a chest; it opens a private 27-slot inventory.
+6. Craft the Secret Cache with 3 diamonds, 6 gold ingots and a chest; it opens a separate hidden 27-slot inventory.
 7. Use `/contrab contract` to accept a bulk order. Complete it through sales for a cash bonus and reputation.
 8. Use `/contrab status` to check heat and reputation. Heat cools down slowly over time; `/contrab cool` spends 80 cash to reduce it by 35.
 
