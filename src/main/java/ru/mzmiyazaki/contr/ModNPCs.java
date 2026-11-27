@@ -135,7 +135,10 @@ public final class ModNPCs {
                 ModItems.COOKIE.get(), ModItems.ICE_CREAM.get(), ModItems.CANNED_GOODS.get(),
                 ModItems.BEER.get(), ModItems.MARLBORO.get(), ModItems.OLD_CIGARETTES.get(),
                 ModItems.COFFEE.get(), ModItems.DRAGON_JUICE.get(), ModItems.DRAGON_DRINK.get(),
-                ModItems.KIRIYESHKI.get(), ModItems.JAM.get(), ModItems.PICKLES.get(), ModItems.RING.get(), ModItems.FIREWORKS.get(),\n                ModItems.AIR_FRESHENER.get(), ModItems.PHONE.get(), ModItems.WATCH.get(), ModItems.MUSIC_RECORD.get(),\n                ModItems.METRO_BOOK.get(), ModItems.BOOMBOX.get(), ModItems.LIGHTER.get(), ModItems.MATCHES.get(),\n                ModItems.KNIFE.get(), ModItems.KEY.get()
+                ModItems.KIRIYESHKI.get(), ModItems.JAM.get(), ModItems.PICKLES.get(), ModItems.RING.get(), ModItems.FIREWORKS.get(),
+                ModItems.AIR_FRESHENER.get(), ModItems.PHONE.get(), ModItems.WATCH.get(), ModItems.MUSIC_RECORD.get(),
+                ModItems.METRO_BOOK.get(), ModItems.BOOMBOX.get(), ModItems.LIGHTER.get(), ModItems.MATCHES.get(),
+                ModItems.KNIFE.get(), ModItems.KEY.get()
         );
         for (Item item : goods) {
             if (item instanceof ContrabandItem contraband) {
