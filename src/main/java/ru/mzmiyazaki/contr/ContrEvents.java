@@ -83,8 +83,8 @@ public class ContrEvents {
         if ((state.getBlock() instanceof BarrelBlock || state.is(Blocks.BARREL) || state.is(ModBlocks.SMUGGLER_BARREL.get())) && player.isShiftKeyDown()
                 && held.getItem() instanceof ContrabandItem item) {
             int amount = held.getCount();
-            int price = item.value() * amount;
-            int heat = item.heat() * amount;
+            int price = item.value(held) * amount;
+            int heat = item.heat(held) * amount;
             if (!player.getAbilities().instabuild) held.shrink(amount);
             player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.CASH.get(), price));
             progressContract(player, held.getItem(), amount);
