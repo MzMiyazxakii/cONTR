@@ -21,7 +21,7 @@ public class SecretCacheBlock extends BaseEntityBlock {
  @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new SecretCacheBlockEntity(pos,state);}
  @Override public InteractionResult use(BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
   if(!level.isClientSide && player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof SecretCacheBlockEntity cache)
-   NetworkHooks.openScreen(serverPlayer,cache,pos);
+   NetworkHooks.openScreen(serverPlayer,cache);
   return InteractionResult.sidedSuccess(level.isClientSide);
  }
  @Override public void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){
