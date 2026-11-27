@@ -1,0 +1,96 @@
+package ru.mzmiyazaki.contr;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.event.server.ServerStartingEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.CauldronBlock;
+import java.util.*;
+
+public class ContrEvents {
+    private static final Random RANDOM = new Random();
+    public static void register() { MinecraftForge.EVENT_BUS.register(ContrEvents.class); }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void interact(PlayerInteractEvent.RightClickBlock event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide) return;
+        BlockPos pos = event.getPos();
+        BlockState state = player.level().getBlockState(pos);
+        ItemStack held = event.getItemStack();
+
+        // Котёл: быстрые рецепты варки прямо в заполненном водой ванильном котле.
+        if (state.is(Blocks.WATER_CAULDRON) && event.getHand() == InteractionHand.MAIN_HAND) {
+            ItemStack result = brew(player, held);
+            if (result != null) {
+                if (!player.getAbilities().instabuild) held.shrink(1);
+                player.getInventory().placeItemBackInInventory(result);
+                player.level().setBlock(pos, Blocks.CAULDRON.defaultBlockState(), 3);
+                player.sendSystemMessage(Component.literal("Смесь готова").withStyle(ChatFormatting.GOLD));
+                event.setCanceled(true);
+            }
+            return;
+        }
+
+        // Скупщик: присесть и нажать по бочке с товаром в руке.
+        if ((state.getBlock() instanceof BarrelBlock || state.is(Blocks.BARREL)) && player.isShiftKeyDown()
+                && held.getItem() instanceof ContrabandItem item) {
+            int amount = held.getCount();
+            int price = item.value() * amount;
+            int heat = item.heat() * amount;
+            if (!player.getAbilities().instabuild) held.shrink(amount);
+            player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.CASH.get(), price));
+            int current = player.getPersistentData().getInt("contr_heat");
+            current = Math.min(100, current + heat);
+            player.getPersistentData().putInt("contr_heat", current);
+            player.sendSystemMessage(Component.literal("Сделка закрыта: +" + price + " наличных").withStyle(ChatFormatting.GREEN));
+            if (current >= 70 && RANDOM.nextFloat() < .28f) {
+                player.sendSystemMessage(Component.literal("Слишком шумно. Патруль вышел на твой след!").withStyle(ChatFormatting.RED));
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 100, 0));
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 50, 0));
+                player.getPersistentData().putInt("contr_heat", Math.max(25, current - 20));
+            }
+            player.level().playSound(null, pos, ModSounds.DEAL.get(), net.minecraft.sounds.SoundSource.PLAYERS, .8f, 1f);
+            event.setCanceled(true);
+        }
+    }
+
+    private static ItemStack brew(Player p, ItemStack held) {
+        if (held.is(ModItems.CHERRY.get()) && count(p, ModItems.SUGAR.get()) >= 1 && count(p, ModItems.EMPTY_BOTTLE.get()) >= 1) {
+            take(p, ModItems.SUGAR.get(), 1); take(p, ModItems.EMPTY_BOTTLE.get(), 1); return new ItemStack(ModItems.JUICE.get(), 1);
+        }
+        if (held.is(ModItems.ORANGE.get()) && count(p, ModItems.SUGAR.get()) >= 1 && count(p, ModItems.EMPTY_BOTTLE.get()) >= 1) {
+            take(p, ModItems.SUGAR.get(), 1); take(p, ModItems.EMPTY_BOTTLE.get(), 1); return new ItemStack(ModItems.FRESH_JUICE.get(), 1);
+        }
+        if (held.is(ModItems.COFFEE_BEANS.get()) && count(p, ModItems.MILK_BOTTLE.get()) >= 1 && count(p, Items.SUGAR) >= 1) {
+            take(p, ModItems.MILK_BOTTLE.get(), 1); take(p, Items.SUGAR, 1); return new ItemStack(ModItems.COFFEE_BEANS.get(), 0);
+        }
+        if (held.is(ModItems.MARSHMALLOW.get()) && count(p, ModItems.CHOCOLATE.get()) >= 1) {
+            take(p, ModItems.CHOCOLATE.get(), 1); return new ItemStack(ModItems.COCKTAIL.get(), 1);
+        }
+        return null;
+    }
+    private static int count(Player p, net.minecraft.world.item.Item item) { return p.getInventory().countItem(item); }
+    private static void take(Player p, net.minecraft.world.item.Item item, int n) {
+        for (int i=0;i<p.getInventory().items.size() && n>0;i++) {
+            ItemStack s=p.getInventory().items.get(i);
+            if (s.is(item)) { int d=Math.min(n,s.getCount()); s.shrink(d); n-=d; }
+        }
+    }
+}
