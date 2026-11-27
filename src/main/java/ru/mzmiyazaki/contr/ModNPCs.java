@@ -144,6 +144,10 @@ public final class ModNPCs {
                 ItemStack sample = new ItemStack(item);
                 int price = Math.max(1, Math.min(64, contraband.value(sample)));
                 offers.add(new MerchantOffer(sample, new ItemStack(ModItems.CASH.get(), price), 9999, 0, 0.0F));
+                ItemStack improved = new ItemStack(item);
+                improved.getOrCreateTag().putBoolean("contr_additive", true);
+                int improvedPrice = Math.max(1, Math.min(64, contraband.value(improved)));
+                offers.add(new MerchantOffer(improved, new ItemStack(ModItems.CASH.get(), improvedPrice), 9999, 0, 0.0F));
             }
         }
     }
