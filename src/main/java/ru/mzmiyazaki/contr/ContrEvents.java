@@ -96,8 +96,8 @@ public class ContrEvents {
         if (held.is(ModItems.ORANGE.get()) && count(p, ModItems.SUGAR.get()) >= 1 && count(p, ModItems.EMPTY_BOTTLE.get()) >= 1) {
             take(p, ModItems.SUGAR.get(), 1); take(p, ModItems.EMPTY_BOTTLE.get(), 1); return new ItemStack(ModItems.FRESH_JUICE.get(), 1);
         }
-        if (held.is(ModItems.COFFEE_BEANS.get()) && count(p, ModItems.MILK_BOTTLE.get()) >= 1 && count(p, Items.SUGAR) >= 1) {
-            take(p, ModItems.MILK_BOTTLE.get(), 1); take(p, Items.SUGAR, 1); return new ItemStack(ModItems.COFFEE.get(), 1);
+        if (held.is(ModItems.COFFEE_BEANS.get()) && count(p, ModItems.MILK_BOTTLE.get()) >= 1 && count(p, ModItems.SUGAR.get()) >= 1) {
+            take(p, ModItems.MILK_BOTTLE.get(), 1); take(p, ModItems.SUGAR.get(), 1); return new ItemStack(ModItems.COFFEE.get(), 1);
         }
         if (held.is(ModItems.FLOUR.get()) && count(p, ModItems.SAUSAGE.get()) >= 1 && count(p, ModItems.MILK_BOTTLE.get()) >= 1) {
             take(p, ModItems.SAUSAGE.get(), 1); take(p, ModItems.MILK_BOTTLE.get(), 1); return new ItemStack(ModItems.BURGER.get(), 1);
