@@ -36,5 +36,6 @@
   "item.contr.rolling_pin": "Скалка",
   "item.contr.cooking_pot": "Котелок",
   "item.contr.smuggler_barrel": "Бочка скупщика",
-  "block.contr.smuggler_barrel": "Бочка скупщика"
+  "block.contr.smuggler_barrel": "Бочка скупщика",
+  "item.contr.flavor_additive": "Вкусовая добавка"
 }
