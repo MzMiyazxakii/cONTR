@@ -47,5 +47,6 @@ public class ModItems {
     public static final RegistryObject<Item> CUTTING_BOARD = ITEMS.register("cutting_board", () -> new Item(stack().durability(160)));
     public static final RegistryObject<Item> ROLLING_PIN = ITEMS.register("rolling_pin", () -> new Item(stack().durability(160)));
     public static final RegistryObject<Item> COOKING_POT = ITEMS.register("cooking_pot", () -> new Item(stack().durability(240)));
+    public static final RegistryObject<Item> FLAVOR_ADDITIVE = ITEMS.register("flavor_additive", () -> new Item(stack()));
     public static final RegistryObject<Item> ContrabandDummy = ITEMS.register("contraband_dummy", () -> new Item(stack()));
 }
