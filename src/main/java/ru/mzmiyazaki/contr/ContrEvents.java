@@ -27,7 +27,14 @@ public class ContrEvents {
     private static final Random RANDOM = new Random();
     public static void register() { MinecraftForge.EVENT_BUS.register(ContrEvents.class); }
 
-    @SubscribeEvent\n    public static void playerTick(TickEvent.PlayerTickEvent event) {\n        if(event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;\n        Player p=event.player;\n        if(p.tickCount % 1200 == 0) { int heat=p.getPersistentData().getInt("contr_heat"); if(heat>0) p.getPersistentData().putInt("contr_heat",heat-1); }\n    }\n\n    @SubscribeEvent(priority = EventPriority.HIGH)
+    @SubscribeEvent
+    public static void playerTick(TickEvent.PlayerTickEvent event) {
+        if(event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
+        Player p=event.player;
+        if(p.tickCount % 1200 == 0) { int heat=p.getPersistentData().getInt("contr_heat"); if(heat>0) p.getPersistentData().putInt("contr_heat",heat-1); }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void interact(PlayerInteractEvent.RightClickBlock event) {
         Player player = event.getEntity();
         if (player.level().isClientSide) return;
