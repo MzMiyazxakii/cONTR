@@ -37,5 +37,6 @@
   "item.contr.cooking_pot": "Котелок",
   "item.contr.smuggler_barrel": "Бочка скупщика",
   "block.contr.smuggler_barrel": "Бочка скупщика",
-  "item.contr.flavor_additive": "Вкусовая добавка"
+  "item.contr.flavor_additive": "Вкусовая добавка",
+  "block.contr.secret_cache": "Секретный тайник"
 }
