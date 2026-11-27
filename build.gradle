@@ -40,13 +40,10 @@ tasks.register('unpackAssetBundle') {
                 }
             }
         } finally { stream.close() }
-    }
-}
-    doLast {
-        def decoded = java.util.Base64.decoder.decode(file('pot_texture.png.b64').text.trim())
-        def output = file('src/main/resources/assets/contr/textures/item/pot.png')
-        output.parentFile.mkdirs()
-        output.bytes = decoded
+        def potBytes = java.util.Base64.decoder.decode(file('pot_texture.png.b64').text.trim())
+        def potOutput = file('src/main/resources/assets/contr/textures/item/pot.png')
+        potOutput.parentFile.mkdirs()
+        potOutput.bytes = potBytes
     }
 }
 tasks.named('processResources').configure { dependsOn tasks.named('unpackAssetBundle') }
