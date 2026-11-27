@@ -18,11 +18,11 @@ public class ModCommands {
         CommandDispatcher<CommandSourceStack> d=event.getDispatcher();
         d.register(Commands.literal("contrab")
           .then(Commands.literal("shop").executes(c -> {
-              c.getSource().sendSuccess(() -> Component.literal("Лавка снабжения: flour 8 | sugar 6 | milk 12 | cherry 10 | orange 12 | sausage 14 | bottle 4 | coffee_beans 18 | marshmallow 7 | beer 32 | cigarettes 44 | canned_goods 19 | doshirak 30 | kettle 180 | cooking_pot 280 | cutting_board 90 | rolling_pin 70 | lockpick 120. Покупка: /contrab buy <товар>").withStyle(ChatFormatting.GOLD), false);
+              c.getSource().sendSuccess(() -> Component.literal("Лавка снабжения: flour 8 | sugar 6 | milk 12 | cherry 10 | orange 12 | sausage 14 | bottle 4 | coffee_beans 18 | marshmallow 7 | beer 32 | cigarettes 44 | canned_goods 19 | doshirak 30 | additive 25 | kettle 180 | cooking_pot 280 | cutting_board 90 | rolling_pin 70 | lockpick 120. Покупка: /contrab buy <товар>").withStyle(ChatFormatting.GOLD), false);
               return 1;
           }))
           .then(Commands.literal("buy").then(Commands.argument("item", StringArgumentType.word())
-              .suggests((ctx,builder) -> SharedSuggestionProvider.suggest(List.of("flour","sugar","milk","cherry","orange","sausage","bottle","coffee_beans","marshmallow","beer","marlboro","canned_goods","doshirak","kettle","cooking_pot","cutting_board","rolling_pin","lockpick"),builder))
+              .suggests((ctx,builder) -> SharedSuggestionProvider.suggest(List.of("flour","sugar","milk","cherry","orange","sausage","bottle","coffee_beans","marshmallow","beer","marlboro","canned_goods","doshirak","additive","kettle","cooking_pot","cutting_board","rolling_pin","lockpick"),builder))
               .executes(c -> buy(c.getSource().getPlayerOrException(), StringArgumentType.getString(c,"item")))))
           .then(Commands.literal("status").executes(c -> {
               ServerPlayer p=c.getSource().getPlayerOrException();
@@ -74,6 +74,7 @@ public class ModCommands {
             case "marlboro" -> { item=ModItems.MARLBORO.get(); price=44; }
             case "canned_goods" -> { item=ModItems.CANNED_GOODS.get(); price=19; }
             case "doshirak" -> { item=ModItems.DOSHIRAK.get(); price=30; }
+            case "additive" -> { item=ModItems.FLAVOR_ADDITIVE.get(); price=25; }
             case "kettle" -> { item=ModItems.KETTLE.get(); price=180; }
             case "cooking_pot" -> { item=ModItems.COOKING_POT.get(); price=280; }
             case "cutting_board" -> { item=ModItems.CUTTING_BOARD.get(); price=90; }
