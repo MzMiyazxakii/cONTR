@@ -77,7 +77,7 @@ tasks.register('unpackSuppliedTextures') {
             'sausages.png':'sausage.png', 'air freshener.png':'air_freshener.png',
             'BoomBox.png':'boombox.png', 'Fireworks.png':'fireworks.png',
             'ring.png':'ring.png', 'cutting board.png':'cutting_board.png',
-            'Dye.png':'flavor_additive.png', 'plates.png':'secret_cache.png'
+            'Dye.png':'flavor_additive.png', 'plates.png':'secret_cache.png', 'watch.png':'watch.png'
         ]
         def zip = new java.util.zip.ZipFile(archive)
         try {
