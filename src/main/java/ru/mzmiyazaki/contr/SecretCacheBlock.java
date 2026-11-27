@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.Containers;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
@@ -22,6 +23,10 @@ public class SecretCacheBlock extends BaseEntityBlock {
   if(!level.isClientSide && player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof SecretCacheBlockEntity cache)
    NetworkHooks.openScreen(serverPlayer,cache,pos);
   return InteractionResult.sidedSuccess(level.isClientSide);
+ }
+ @Override public void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){
+  if(!state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof SecretCacheBlockEntity cache) Containers.dropContents(level,pos,cache);
+  super.onRemove(state,level,pos,next,moving);
  }
  @Nullable @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return null;}
 }
