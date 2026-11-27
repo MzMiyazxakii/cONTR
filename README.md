@@ -10,7 +10,8 @@ A small contraband-business progression mod. The forbidden goods are ordinary co
    - Orange + sugar + empty bottle (orange in hand) → fresh juice.
    - Coffee beans + milk bottle + sugar + kettle (beans in hand) → coffee.
    - Flour + sausage + milk bottle + cooking pot (flour in hand) → burger.
-   - Juice + coffee + sugar + kettle (juice in hand) → energy drink.\n   - Marshmallow + chocolate + cooking pot (marshmallow in hand) → cocktail.
+   - Juice + coffee + sugar + kettle (juice in hand) → energy drink.
+   - Marshmallow + chocolate + cooking pot (marshmallow in hand) → cocktail.
 4. Hold a contraband item, crouch, and right-click a barrel or the cONTR Smuggler Barrel to sell the entire stack.
 5. Use `/contrab contract` to accept a bulk order. Complete it through sales for a cash bonus and reputation.
 6. Use `/contrab status` to check heat and reputation. Heat cools down slowly over time; `/contrab cool` spends 80 cash to reduce it by 35.
