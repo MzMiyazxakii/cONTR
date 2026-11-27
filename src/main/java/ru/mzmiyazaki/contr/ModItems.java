@@ -39,7 +39,7 @@ public class ModItems {
     public static final RegistryObject<Item> LOCKPICK = ITEMS.register("lockpick", () -> new Item(stack().durability(96)));
     public static final RegistryObject<Item> EMPTY_BOTTLE = ITEMS.register("empty_bottle", () -> new Item(stack()));
     public static final RegistryObject<Item> POTION_BASE = ITEMS.register("potion_base", () -> new Item(stack()));
-    public static final RegistryObject<Item> JAM = ITEMS.register("jam", () -> new Item(stack()));
+    public static final RegistryObject<Item> JAM = ITEMS.register("jam", () -> new ContrabandItem(food(4, .4f), 24, 1));
     public static final RegistryObject<Item> MARSHMALLOW = ITEMS.register("marshmallow", () -> new Item(food(2,.2f)));
     public static final RegistryObject<Item> COFFEE_BEANS = ITEMS.register("coffee_beans", () -> new Item(stack()));
     public static final RegistryObject<Item> COFFEE = ITEMS.register("coffee", () -> new ContrabandItem(food(3,.3f), 30, 1));
@@ -48,4 +48,23 @@ public class ModItems {
     public static final RegistryObject<Item> ROLLING_PIN = ITEMS.register("rolling_pin", () -> new Item(stack().durability(160)));
     public static final RegistryObject<Item> COOKING_POT = ITEMS.register("cooking_pot", () -> new Item(stack().durability(240)));
     public static final RegistryObject<Item> FLAVOR_ADDITIVE = ITEMS.register("flavor_additive", () -> new Item(stack()));
+
+    public static final RegistryObject<Item> KIRIYESHKI = ITEMS.register("kiriyeshki", () -> new ContrabandItem(food(4,.3f), 21, 1));
+    public static final RegistryObject<Item> CUCUMBERS = ITEMS.register("cucumbers", () -> new Item(food(2,.2f)));
+    public static final RegistryObject<Item> DRAGON_FRUIT = ITEMS.register("dragon_fruit", () -> new Item(food(4,.4f)));
+    public static final RegistryObject<Item> DRAGON_JUICE = ITEMS.register("dragon_juice", () -> new ContrabandItem(food(5,.5f), 52, 2));
+    public static final RegistryObject<Item> DRAGON_DRINK = ITEMS.register("dragon_drink", () -> new ContrabandItem(food(3,.3f), 58, 3));
+    public static final RegistryObject<Item> HONEY = ITEMS.register("honey", () -> new Item(food(3,.3f)));
+    public static final RegistryObject<Item> LIGHTER = ITEMS.register("lighter", () -> new Item(stack().durability(64)));
+    public static final RegistryObject<Item> MATCHES = ITEMS.register("matches", () -> new Item(stack()));
+    public static final RegistryObject<Item> KNIFE = ITEMS.register("knife", () -> new Item(stack().durability(180)));
+    public static final RegistryObject<Item> KEY = ITEMS.register("key", () -> new Item(stack()));
+    public static final RegistryObject<Item> AIR_FRESHENER = ITEMS.register("air_freshener", () -> new Item(stack()));
+    public static final RegistryObject<Item> PHONE = ITEMS.register("phone", () -> new Item(stack().durability(256)));
+    public static final RegistryObject<Item> WATCH = ITEMS.register("watch", () -> new Item(stack()));
+    public static final RegistryObject<Item> MUSIC_RECORD = ITEMS.register("music_record", () -> new Item(stack()));
+    public static final RegistryObject<Item> METRO_BOOK = ITEMS.register("metro_book", () -> new Item(stack()));
+    public static final RegistryObject<Item> BOOMBOX = ITEMS.register("boombox", () -> new Item(stack().durability(256)));
+    public static final RegistryObject<Item> RING = ITEMS.register("ring", () -> new ContrabandItem(stack(), 64, 4));
+    public static final RegistryObject<Item> FIREWORKS = ITEMS.register("fireworks", () -> new ContrabandItem(stack(), 30, 2));
 }
