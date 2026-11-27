@@ -6,6 +6,6 @@ public class ContrabandItem extends Item {
  public ContrabandItem(Properties properties,int value,int heat){super(properties);this.value=value;this.heat=heat;}
  public int value(){return value;}
  public int heat(){return heat;}
- public int value(ItemStack stack){return value+(stack.getOrCreateTag().getBoolean("contr_additive")?Math.max(5,value/4):0);}
- public int heat(ItemStack stack){return heat+(stack.getOrCreateTag().getBoolean("contr_additive")?1:0);}
+ public int value(ItemStack stack){return value+(stack.hasTag() && stack.getTag().getBoolean("contr_additive")?Math.max(5,value/4):0);}
+ public int heat(ItemStack stack){return heat+(stack.hasTag() && stack.getTag().getBoolean("contr_additive")?1:0);}
 }
