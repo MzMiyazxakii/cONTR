@@ -50,7 +50,7 @@ tasks.named('processResources').configure { dependsOn tasks.named('unpackAssetBu
 
 
 tasks.register('unpackSuppliedTextures') {
-    inputs.file('Текстуры.zip')
+    outputs.upToDateWhen { false }
     outputs.dir('src/main/resources/assets/contr/textures/item')
     dependsOn tasks.named('unpackAssetBundle')
     doLast {
