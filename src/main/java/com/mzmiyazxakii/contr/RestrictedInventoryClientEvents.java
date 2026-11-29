@@ -7,12 +7,39 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = ContrMod.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class RestrictedInventoryClientEvents {
+    private static final int SECRET_FILL = 0xB8E00000;
+    private static final int SECRET_BORDER_DARK = 0xFF650000;
+    private static final int SECRET_BORDER_LIGHT = 0xFFFF4545;
+
+    @SubscribeEvent
+    public static void renderHotbarSecrets(RenderGuiOverlayEvent.Pre event) {
+        if (event.getOverlay() != VanillaGuiOverlay.HOTBAR.type()) {
+            return;
+        }
+
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null) {
+            return;
+        }
+
+        GuiGraphics graphics = event.getGuiGraphics();
+        int left = event.getWindow().getGuiScaledWidth() / 2 - 91;
+        int top = event.getWindow().getGuiScaledHeight() - 22;
+
+        // Секретные карманы занимают 5-й и 6-й слоты стандартного хотбара.
+        for (int slot = 4; slot <= 5; slot++) {
+            drawSecretSlot(graphics, left + slot * 20 + 1, top + 1, 18, 18);
+        }
+    }
+
     @SubscribeEvent
     public static void renderVanillaInventory(ScreenEvent.Render.Post event) {
         if (!(event.getScreen() instanceof InventoryScreen screen)) {
@@ -30,19 +57,24 @@ public class RestrictedInventoryClientEvents {
         int top = screen.getGuiTop();
 
         for (Slot slot : screen.getMenu().slots) {
-            boolean playerSlot = slot.container == playerInventory;
-            int inventoryIndex = slot.getSlotIndex();
-            boolean normal = playerSlot && inventoryIndex >= 0 && inventoryIndex <= 3;
-            boolean secret = playerSlot && (inventoryIndex == 4 || inventoryIndex == 5);
+            if (slot.container != playerInventory) {
+                continue;
+            }
 
+            int inventoryIndex = slot.getSlotIndex();
+            boolean normal = inventoryIndex >= 0 && inventoryIndex <= 3;
+            boolean secret = inventoryIndex == 4 || inventoryIndex == 5;
             if (normal) {
                 continue;
             }
 
-            int color = secret ? 0xFFFF0000 : 0xFF777777;
             int x = left + slot.x;
             int y = top + slot.y;
-            graphics.fill(x - 1, y - 1, x + 17, y + 17, color);
+            if (secret) {
+                drawSecretSlot(graphics, x - 1, y - 1, 18, 18);
+            } else {
+                graphics.fill(x - 1, y - 1, x + 17, y + 17, 0xFF777777);
+            }
 
             ItemStack stack = slot.getItem();
             if (!stack.isEmpty()) {
@@ -50,6 +82,15 @@ public class RestrictedInventoryClientEvents {
                 graphics.renderItemDecorations(minecraft.font, stack, x, y);
             }
         }
+    }
+
+    private static void drawSecretSlot(GuiGraphics graphics, int x, int y, int width, int height) {
+        graphics.fill(x - 1, y - 1, x + width + 1, y + height + 1, SECRET_BORDER_DARK);
+        graphics.fill(x, y, x + width, y + height, SECRET_FILL);
+        graphics.fill(x, y, x + width, y + 1, SECRET_BORDER_LIGHT);
+        graphics.fill(x, y, x + 1, y + height, SECRET_BORDER_LIGHT);
+        graphics.fill(x, y + height - 1, x + width, y + height, SECRET_BORDER_DARK);
+        graphics.fill(x + width - 1, y, x + width, y + height, SECRET_BORDER_DARK);
     }
 
     @SubscribeEvent
