@@ -8,18 +8,12 @@ public class SharedMoneyData extends SavedData {
     private static final String DATA_NAME = "contr_shared_money";
     private long balance;
 
-    private static final SavedData.Factory<SharedMoneyData> FACTORY =
-            new SavedData.Factory<>(SharedMoneyData::new, SharedMoneyData::load);
-
-    public SharedMoneyData() {}
-
     public static SharedMoneyData get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
+        return server.overworld().getDataStorage()
+                .computeIfAbsent(SharedMoneyData::load, SharedMoneyData::new, DATA_NAME);
     }
 
-    public long getBalance() {
-        return balance;
-    }
+    public long getBalance() { return balance; }
 
     public void add(long amount) {
         if (amount <= 0) return;
