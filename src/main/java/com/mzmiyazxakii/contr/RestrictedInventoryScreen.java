@@ -17,37 +17,49 @@ public class RestrictedInventoryScreen extends AbstractContainerScreen<Restricte
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        int left = leftPos;
-        int top = topPos;
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics);
 
-        graphics.fill(left, top, left + imageWidth, top + imageHeight, 0xFF252525);
-        graphics.fill(left, top, left + imageWidth, top + 2, 0xFF555555);
-        graphics.fill(left, top + imageHeight - 2, left + imageWidth, top + imageHeight, 0xFF111111);
-        graphics.fill(left, top, left + 2, top + imageHeight, 0xFF555555);
-        graphics.fill(left + imageWidth - 2, top, left + imageWidth, top + imageHeight, 0xFF111111);
+        graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xFF252525);
+        graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + 2, 0xFF555555);
+        graphics.fill(leftPos, topPos + imageHeight - 2, leftPos + imageWidth, topPos + imageHeight, 0xFF111111);
+        graphics.fill(leftPos, topPos, leftPos + 2, topPos + imageHeight, 0xFF555555);
+        graphics.fill(leftPos + imageWidth - 2, topPos, leftPos + imageWidth, topPos + imageHeight, 0xFF111111);
 
-        // The two secret slots are deliberately solid red, including their full interiors.
-        graphics.fill(left + 70, top + 81, left + 88, top + 99, 0xFFFF0000);
-        graphics.fill(left + 88, top + 81, left + 106, top + 99, 0xFFFF0000);
+        hoveredSlot = null;
+        for (Slot slot : menu.slots) {
+            int x = leftPos + slot.x;
+            int y = topPos + slot.y;
+            boolean secret = slot.index >= 4;
+
+            // Ordinary slots are dark; secret pockets are solid red across the entire slot.
+            int border = secret ? 0xFFFF0000 : 0xFF777777;
+            int inside = secret ? 0xFFFF0000 : 0xFF292929;
+            graphics.fill(x - 1, y - 1, x + 17, y + 17, border);
+            graphics.fill(x, y, x + 16, y + 16, inside);
+
+            if (!slot.getItem().isEmpty()) {
+                graphics.renderItem(slot.getItem(), x, y);
+                graphics.renderItemDecorations(font, slot.getItem(), x, y);
+            }
+
+            if (mouseX >= x - 1 && mouseX < x + 17 && mouseY >= y - 1 && mouseY < y + 17) {
+                hoveredSlot = slot;
+            }
+        }
+
+        ItemStack carried = menu.getCarried();
+        if (!carried.isEmpty()) {
+            graphics.renderItem(carried, mouseX - 8, mouseY - 8);
+            graphics.renderItemDecorations(font, carried, mouseX - 8, mouseY - 8);
+        }
+
+        renderLabels(graphics, mouseX, mouseY);
+        renderTooltip(graphics, mouseX, mouseY);
     }
 
     @Override
-    protected void renderSlot(GuiGraphics graphics, Slot slot) {
-        if (slot.index < 4) {
-            super.renderSlot(graphics, slot);
-            return;
-        }
-
-        int x = leftPos + slot.x;
-        int y = topPos + slot.y;
-        graphics.fill(x, y, x + 16, y + 16, 0xFFFF0000);
-
-        ItemStack stack = slot.getItem();
-        if (!stack.isEmpty()) {
-            graphics.renderItem(stack, x, y);
-            graphics.renderItemDecorations(font, stack, x, y);
-        }
+    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
     }
 
     @Override
