@@ -36,7 +36,15 @@ public class RestrictedInventoryClientEvents {
 
         // Секретные карманы занимают 5-й и 6-й слоты стандартного хотбара.
         for (int slot = 4; slot <= 5; slot++) {
-            int x = left + slot * 20 + 1;\n            int y = top + 1;\n            drawSecretSlot(graphics, x, y, 18, 18);\n            ItemStack stack = minecraft.player.getInventory().getItem(slot);\n            if (!stack.isEmpty()) {\n                graphics.renderItem(stack, x + 2, y + 2);\n                graphics.renderItemDecorations(minecraft.font, stack, x + 2, y + 2);\n            }
+            int x = left + slot * 20 + 1;
+            int y = top + 1;
+            drawSecretSlot(graphics, x, y, 18, 18);
+
+            ItemStack stack = minecraft.player.getInventory().getItem(slot);
+            if (!stack.isEmpty()) {
+                graphics.renderItem(stack, x + 2, y + 2);
+                graphics.renderItemDecorations(minecraft.font, stack, x + 2, y + 2);
+            }
         }
     }
 
