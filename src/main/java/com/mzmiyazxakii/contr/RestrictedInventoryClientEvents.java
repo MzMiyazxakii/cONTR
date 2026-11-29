@@ -40,7 +40,7 @@ public class RestrictedInventoryClientEvents {
             int y = top + 1;
 
             // Сдвигаем только красную подложку и её края, не сам предмет.
-            drawSecretSlot(graphics, x + 2, y, 18, 18);
+            drawSecretSlotInterior(graphics, x + 2, y + 2, 16, 16);
 
             ItemStack stack = minecraft.player.getInventory().getItem(slot);
             if (!stack.isEmpty()) {
@@ -81,7 +81,7 @@ public class RestrictedInventoryClientEvents {
             int x = left + slot.x;
             int y = top + slot.y;
             if (secret) {
-                drawSecretSlot(graphics, x - 1, y - 1, 18, 18);
+                drawSecretSlotInterior(graphics, x, y, 16, 16);
             } else {
                 graphics.fill(x - 1, y - 1, x + 17, y + 17, 0xFF777777);
             }
@@ -94,13 +94,9 @@ public class RestrictedInventoryClientEvents {
         }
     }
 
-    private static void drawSecretSlot(GuiGraphics graphics, int x, int y, int width, int height) {
-        graphics.fill(x - 1, y - 1, x + width + 1, y + height + 1, SECRET_BORDER_DARK);
+    private static void drawSecretSlotInterior(GuiGraphics graphics, int x, int y, int width, int height) {
+        // Красим только внутреннюю площадку слота, не затрагивая ванильную рамку.
         graphics.fill(x, y, x + width, y + height, SECRET_FILL);
-        graphics.fill(x, y, x + width, y + 1, SECRET_BORDER_LIGHT);
-        graphics.fill(x, y, x + 1, y + height, SECRET_BORDER_LIGHT);
-        graphics.fill(x, y + height - 1, x + width, y + height, SECRET_BORDER_DARK);
-        graphics.fill(x + width - 1, y, x + width, y + height, SECRET_BORDER_DARK);
     }
 
     @SubscribeEvent
