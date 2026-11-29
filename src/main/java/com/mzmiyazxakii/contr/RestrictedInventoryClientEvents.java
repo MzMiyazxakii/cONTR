@@ -40,7 +40,7 @@ public class RestrictedInventoryClientEvents {
             int y = top + 1;
 
             // Сдвигаем только красную подложку и её края, не сам предмет.
-            drawSecretSlot(graphics, x + 2, y + 2, 18, 18);
+            drawSecretSlot(graphics, x + 2, y, 18, 18);
 
             ItemStack stack = minecraft.player.getInventory().getItem(slot);
             if (!stack.isEmpty()) {
