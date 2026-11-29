@@ -20,7 +20,7 @@ public class RestrictedInventoryClientEvents {
     private static final int SECRET_BORDER_LIGHT = 0xFFFF4545;
 
     @SubscribeEvent
-    public static void renderHotbarSecrets(RenderGuiOverlayEvent.Pre event) {
+    public static void renderHotbarSecrets(RenderGuiOverlayEvent.Post event) {
         if (event.getOverlay() != VanillaGuiOverlay.HOTBAR.type()) {
             return;
         }
@@ -36,7 +36,7 @@ public class RestrictedInventoryClientEvents {
 
         // Секретные карманы занимают 5-й и 6-й слоты стандартного хотбара.
         for (int slot = 4; slot <= 5; slot++) {
-            drawSecretSlot(graphics, left + slot * 20 + 1, top + 1, 18, 18);
+            int x = left + slot * 20 + 1;\n            int y = top + 1;\n            drawSecretSlot(graphics, x, y, 18, 18);\n            ItemStack stack = minecraft.player.getInventory().getItem(slot);\n            if (!stack.isEmpty()) {\n                graphics.renderItem(stack, x + 2, y + 2);\n                graphics.renderItemDecorations(minecraft.font, stack, x + 2, y + 2);\n            }
         }
     }
 
