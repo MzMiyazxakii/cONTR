@@ -105,18 +105,41 @@ public class RestrictedInventoryClientEvents {
 
     @SubscribeEvent
     public static void blockUnavailableInventorySlots(ScreenEvent.MouseButtonPressed.Pre event) {
-        if (!(event.getScreen() instanceof InventoryScreen screen)) {
-            return;
+        if (isBlockedInventorySlot(event.getScreen(), event.getMouseX(), event.getMouseY())) {
+            event.setCanceled(true);
+        }
+    }
+
+    // Не даём завершить перенос предмета отпусканием кнопки над серым слотом.
+    @SubscribeEvent
+    public static void blockDropIntoUnavailableSlot(ScreenEvent.MouseButtonReleased.Pre event) {
+        if (isBlockedInventorySlot(event.getScreen(), event.getMouseX(), event.getMouseY())) {
+            event.setCanceled(true);
+        }
+    }
+
+    // Перехватываем перетаскивание через заблокированные слоты (включая quick-craft).
+    @SubscribeEvent
+    public static void blockDragAcrossUnavailableSlots(ScreenEvent.MouseDragged.Pre event) {
+        if (isBlockedInventorySlot(event.getScreen(), event.getMouseX(), event.getMouseY())) {
+            event.setCanceled(true);
+        }
+    }
+
+    private static boolean isBlockedInventorySlot(net.minecraft.client.gui.screens.Screen currentScreen,
+                                                   double screenMouseX, double screenMouseY) {
+        if (!(currentScreen instanceof InventoryScreen screen)) {
+            return false;
         }
 
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null) {
-            return;
+            return false;
         }
 
         Inventory playerInventory = minecraft.player.getInventory();
-        double mouseX = event.getMouseX() - screen.getGuiLeft();
-        double mouseY = event.getMouseY() - screen.getGuiTop();
+        double mouseX = screenMouseX - screen.getGuiLeft();
+        double mouseY = screenMouseY - screen.getGuiTop();
 
         for (Slot slot : screen.getMenu().slots) {
             if (mouseX < slot.x - 1 || mouseX >= slot.x + 17
@@ -124,12 +147,9 @@ public class RestrictedInventoryClientEvents {
                 continue;
             }
 
-            boolean available = slot.container == playerInventory && slot.getSlotIndex() >= 0
-                    && slot.getSlotIndex() <= 5;
-            if (!available) {
-                event.setCanceled(true);
-            }
-            return;
+            return slot.container != playerInventory || slot.getSlotIndex() < 0
+                    || slot.getSlotIndex() > 5;
         }
+        return false;
     }
 }
