@@ -8,8 +8,8 @@ public class SharedMoneyData extends SavedData {
     private static final String DATA_NAME = "contr_shared_money";
     private long balance;
 
-    private static final Factory<SharedMoneyData> FACTORY =
-            new Factory<>(SharedMoneyData::new, SharedMoneyData::load);
+    private static final SavedData.Factory<SharedMoneyData> FACTORY =
+            new SavedData.Factory<>(SharedMoneyData::new, SharedMoneyData::load);
 
     public SharedMoneyData() {}
 
