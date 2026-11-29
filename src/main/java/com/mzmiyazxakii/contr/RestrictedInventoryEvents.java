@@ -19,7 +19,9 @@ public class RestrictedInventoryEvents {
             return;
         }
 
-        if (event.player.getInventory().selected > 3) {
+        // Первые четыре слота обычные, следующие два секретные.
+        // Оба типа доступны для выбора и использования предметов.
+        if (event.player.getInventory().selected > 5) {
             event.player.getInventory().selected = 0;
         }
     }
@@ -33,7 +35,6 @@ public class RestrictedInventoryEvents {
 
         ItemEntity itemEntity = event.getItem();
         ItemStack remaining = itemEntity.getItem().copy();
-        int originalCount = remaining.getCount();
         int inserted = insertIntoAvailableSlots(player.getInventory(), remaining);
 
         // Отменяем ванильный подбор: он ищет свободное место во всём инвентаре.
